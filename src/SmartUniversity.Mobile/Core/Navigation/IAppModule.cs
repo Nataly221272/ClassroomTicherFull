@@ -13,7 +13,6 @@ public static class ModuleCatalog
         new Modules.Identity.IdentityModule(),
         new Modules.Schedule.ScheduleModule(),
         new Modules.DocumentImport.DocumentImportModule(),
-        new Modules.Elibrary.ElibraryModule(),
-        new Modules.Science.ScienceModule()
+        new Modules.Elibrary.ElibraryModule()
     ];
 }

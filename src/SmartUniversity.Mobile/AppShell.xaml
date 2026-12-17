@@ -3,7 +3,6 @@
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
        xmlns:identity="clr-namespace:SmartUniversity.Mobile.Modules.Identity.Views"
        xmlns:schedule="clr-namespace:SmartUniversity.Mobile.Modules.Schedule"
-       xmlns:science="clr-namespace:SmartUniversity.Mobile.Modules.Science"
        x:Class="SmartUniversity.Mobile.AppShell"
        Shell.FlyoutBehavior="Disabled"
        Title="Smart University">
@@ -32,10 +31,6 @@
                       Title="Расписание"
                       Icon="dotnet_bot.png"
                       ContentTemplate="{DataTemplate schedule:ScheduleTabPage}" />
-        <ShellContent Route="science"
-                      Title="Наука"
-                      Icon="dotnet_bot.png"
-                      ContentTemplate="{DataTemplate science:ScienceTabPage}" />
         <ShellContent Route="profile"
                       Title="Профиль"
                       Icon="dotnet_bot.png"
