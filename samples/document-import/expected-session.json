@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "file": "session.docx",
+  "template": "Session",
+  "lessonCount": 2,
+  "lessons": [
+    { "lessonType": "Экзамен", "subject": "Базы данных" },
+    { "subject": "Сети", "room": null }
+  ]
+}

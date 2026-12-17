@@ -1,0 +1,6 @@
+@SmartUniversity.Identity.Api_HostAddress = http://localhost:5189
+
+GET {{SmartUniversity.Identity.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

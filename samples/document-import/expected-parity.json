@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "file": "parity.docx",
+  "academicWeekStart": "2026-12-07",
+  "periodFrom": "2026-12-07",
+  "periodTo": "2026-12-20",
+  "template": "Parity",
+  "bellPair1": { "start": "08:00", "end": "09:30" },
+  "lessons": [
+    { "subject": "Математика", "date": "2026-12-07", "weekKind": "Numerator", "startAsserted": "08:00" },
+    { "subject": "Физика", "date": "2026-12-14", "weekKind": "Denominator" }
+  ]
+}

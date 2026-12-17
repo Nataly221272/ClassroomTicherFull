@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "file": "weekly.docx",
+  "periodFrom": "2026-12-07",
+  "periodTo": "2026-12-18",
+  "template": "Weekly",
+  "lessonCount": 4,
+  "lessons": [
+    { "date": "2026-12-07", "subject": "Информатика" },
+    { "date": "2026-12-14", "subject": "Информатика" },
+    { "date": "2026-12-09", "subject": "Базы данных" },
+    { "date": "2026-12-16", "subject": "Базы данных" }
+  ]
+}

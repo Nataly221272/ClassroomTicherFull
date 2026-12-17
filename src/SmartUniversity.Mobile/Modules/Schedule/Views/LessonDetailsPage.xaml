@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.Schedule.ViewModels"
+             xmlns:views="clr-namespace:SmartUniversity.Mobile.Modules.Schedule.Views"
+             x:Class="SmartUniversity.Mobile.Modules.Schedule.Views.LessonDetailsPage"
+             x:DataType="vm:LessonDetailsViewModel"
+             Title="Занятие">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <Grid IsVisible="{Binding HasLesson}">
+                <views:LessonCardView BindingContext="{Binding Card}" />
+            </Grid>
+            <Border Style="{StaticResource ModuleCard}" IsVisible="{Binding HasLesson}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Тема" Style="{StaticResource Subtitle}" />
+                    <Label Text="{Binding TopicText}" />
+                    <Label Text="Заметки" Style="{StaticResource Subtitle}" />
+                    <Label Text="{Binding NotesText}" />
+                    <Label Text="Внешний идентификатор" Style="{StaticResource Subtitle}" IsVisible="{Binding HasExternalId}" />
+                    <Label Text="{Binding ExternalText}" IsVisible="{Binding HasExternalId}" />
+                    <Label Text="Занятие входит в серию." IsVisible="{Binding HasSeries}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Изменить" Style="{StaticResource PrimaryButton}" Command="{Binding EditCommand}" IsVisible="{Binding HasLesson}" />
+            <Button Text="Отметить проведённым" Style="{StaticResource SecondaryButton}" Command="{Binding CompleteCommand}" IsVisible="{Binding CanComplete}" />
+            <Button Text="Отменить занятие" Style="{StaticResource DangerButton}" Command="{Binding CancelCommand}" IsVisible="{Binding CanCancel}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

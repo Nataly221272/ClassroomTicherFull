@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:identity="clr-namespace:SmartUniversity.Mobile.Modules.Identity.Views"
+       xmlns:schedule="clr-namespace:SmartUniversity.Mobile.Modules.Schedule"
+       xmlns:science="clr-namespace:SmartUniversity.Mobile.Modules.Science"
+       x:Class="SmartUniversity.Mobile.AppShell"
+       Shell.FlyoutBehavior="Disabled"
+       Title="Smart University">
+
+    <ShellContent Route="welcome"
+                  Title="Приветствие"
+                  ContentTemplate="{DataTemplate identity:WelcomePage}"
+                  FlyoutItemIsVisible="False" />
+
+    <ShellContent Route="login"
+                  Title="Вход"
+                  ContentTemplate="{DataTemplate identity:LoginPage}"
+                  FlyoutItemIsVisible="False" />
+
+    <ShellContent Route="register"
+                  Title="Регистрация"
+                  ContentTemplate="{DataTemplate identity:RegisterPage}"
+                  FlyoutItemIsVisible="False" />
+
+    <TabBar Route="main">
+        <ShellContent Route="home"
+                      Title="Главная"
+                      Icon="dotnet_bot.png"
+                      ContentTemplate="{DataTemplate identity:HomePage}" />
+        <ShellContent Route="schedule"
+                      Title="Расписание"
+                      Icon="dotnet_bot.png"
+                      ContentTemplate="{DataTemplate schedule:ScheduleTabPage}" />
+        <ShellContent Route="science"
+                      Title="Наука"
+                      Icon="dotnet_bot.png"
+                      ContentTemplate="{DataTemplate science:ScienceTabPage}" />
+        <ShellContent Route="profile"
+                      Title="Профиль"
+                      Icon="dotnet_bot.png"
+                      ContentTemplate="{DataTemplate identity:ProfilePage}" />
+    </TabBar>
+</Shell>

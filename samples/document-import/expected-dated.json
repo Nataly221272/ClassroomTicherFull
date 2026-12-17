@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "file": "dated.docx",
+  "note": "Учебная таблица, не расписание ПГУ. Поля ниже утвердил автотест, а не ручная оценка.",
+  "parser": {
+    "template": "Dated",
+    "lessonCount": 3,
+    "lessons": [
+      { "date": "2026-12-15", "subject": "Управление проектами", "teacherContains": "Надькин" },
+      { "date": "2026-12-15", "subject": "Базы данных", "lessonType": "Лекция", "teacherContains": "Надькин" },
+      { "date": "2026-12-16", "subject": "Математика", "teacherContains": "Иванов" }
+    ]
+  },
+  "apiForNadkinProfile": {
+    "status": "Ready",
+    "template": "Dated",
+    "lessonCount": 2,
+    "teacherMatch": "Exact",
+    "recognitionStatus": "Recognized",
+    "keptSubject": "Управление проектами",
+    "keptDate": "2026-12-15"
+  }
+}

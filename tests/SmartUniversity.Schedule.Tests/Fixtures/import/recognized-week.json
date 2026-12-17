@@ -1,0 +1,35 @@
+{
+  "idempotencyKey": "week-2026-12-07",
+  "source": "recognized-week.json",
+  "sourceType": "Json",
+  "confirmConflicts": false,
+  "overwriteManualEdits": false,
+  "lessons": [
+    {
+      "subjectName": "Информатика",
+      "lessonTypeCode": "Lecture",
+      "room": "101",
+      "building": "Корпус А",
+      "groupNames": ["ИС-21"],
+      "lessonDate": "2026-12-07",
+      "startsAt": "2026-12-07T08:00:00+00:00",
+      "endsAt": "2026-12-07T09:30:00+00:00",
+      "utcOffsetMinutes": 0,
+      "topic": "Введение",
+      "externalId": "univ-2026-inf-mon-1"
+    },
+    {
+      "subjectName": "Базы данных",
+      "lessonTypeCode": "Practice",
+      "room": "204",
+      "building": "Корпус А",
+      "groupNames": ["ИС-21"],
+      "lessonDate": "2026-12-09",
+      "startsAt": "2026-12-09T10:00:00+00:00",
+      "endsAt": "2026-12-09T11:30:00+00:00",
+      "utcOffsetMinutes": 0,
+      "topic": "Нормализация",
+      "externalId": "univ-2026-db-wed-1"
+    }
+  ]
+}

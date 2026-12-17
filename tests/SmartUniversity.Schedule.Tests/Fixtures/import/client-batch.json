@@ -1,0 +1,23 @@
+{
+  "batchId": "3f1c2a40-7b6e-4d18-9c55-0a1b2c3d4e5f",
+  "idempotencyKey": "client-batch-1",
+  "source": "client-batch.json",
+  "sourceType": "Json",
+  "confirmConflicts": false,
+  "overwriteManualEdits": false,
+  "lessons": [
+    {
+      "subjectName": "История",
+      "lessonTypeCode": "Lecture",
+      "room": "15",
+      "building": "Корпус В",
+      "groupNames": ["ИС-23"],
+      "lessonDate": "2026-12-11",
+      "startsAt": "2026-12-11T12:00:00+00:00",
+      "endsAt": "2026-12-11T13:30:00+00:00",
+      "utcOffsetMinutes": 0,
+      "topic": "Средние века",
+      "externalId": "client-history-1"
+    }
+  ]
+}

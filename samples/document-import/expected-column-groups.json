@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "file": "column-groups.docx",
+  "template": "ColumnGroups",
+  "lessonCount": 1,
+  "lesson": {
+    "subject": "Информатика",
+    "group": "ИС-21",
+    "room": "101",
+    "teacher": "Надькин Л.Ю.",
+    "date": "2026-12-07"
+  }
+}

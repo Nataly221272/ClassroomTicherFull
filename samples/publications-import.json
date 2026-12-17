@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "importBatchId": "elibrary-import-001",
+  "source": "eLibrary",
+  "teacherId": null,
+  "importedAt": "2026-12-17T08:00:00Z",
+  "publications": [
+    {
+      "externalId": "elib-1001",
+      "title": "Название научной статьи",
+      "year": 2026,
+      "publicationType": "Article",
+      "journal": "Название журнала",
+      "issue": "3",
+      "pagesFrom": "25",
+      "pagesTo": "32",
+      "doi": null,
+      "edn": "ABCDEF",
+      "language": "ru",
+      "citationCount": 4,
+      "authors": [
+        { "fullName": "Иванов Иван Иванович", "authorOrder": 1 },
+        { "fullName": "Петров Пётр Петрович", "authorOrder": 2 }
+      ],
+      "indexing": [ { "type": "RINC", "status": "Confirmed" } ],
+      "url": null
+    },
+    {
+      "externalId": "elib-1002",
+      "title": "Название монографии",
+      "year": 2026,
+      "publicationType": "Monograph",
+      "city": "Тирасполь",
+      "publisher": "Издательство",
+      "pageCount": 180,
+      "doi": "https://doi.org/10.1000/monograph",
+      "citationCount": null,
+      "authors": [ { "fullName": "Иванов Иван Иванович", "authorOrder": 1 } ],
+      "indexing": [],
+      "url": null
+    }
+  ]
+}

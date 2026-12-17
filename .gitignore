@@ -1,0 +1,41 @@
+## Build
+**/bin/
+**/obj/
+**/out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## IDE
+.vs/
+.idea/
+*.swp
+*~
+
+## Secrets and keys
+**/appsettings.*.local.json
+**/secrets.json
+**/.env
+**/Keys/*.pem
+!**/Keys/.gitkeep
+
+## Uploads
+**/wwwroot/uploads/photos/*
+!**/wwwroot/uploads/photos/.gitkeep
+
+## OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## MAUI / Android
+**/platforms/**/bin/
+**/platforms/**/obj/
+*.apk
+*.aab
+*.ipa
+
+## Test results
+TestResults/
+coverlet*/

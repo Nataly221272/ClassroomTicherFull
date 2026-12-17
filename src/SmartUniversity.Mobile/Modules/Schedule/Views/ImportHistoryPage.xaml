@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.Schedule.ViewModels"
+             xmlns:models="clr-namespace:SmartUniversity.Mobile.Modules.Schedule.Models"
+             x:Class="SmartUniversity.Mobile.Modules.Schedule.Views.ImportHistoryPage"
+             x:DataType="vm:ImportHistoryViewModel"
+             Title="История импорта">
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="История импорта" Style="{StaticResource PageTitle}" FontSize="22" />
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="Импортов пока нет" Style="{StaticResource Subtitle}" IsVisible="{Binding ShowEmpty}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Items}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ImportHistoryItem">
+                    <Border Style="{StaticResource ModuleCard}" Margin="0,0,0,8">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Source}" FontAttributes="Bold" />
+                            <Label Text="{Binding StatusText}" />
+                            <Label Text="{Binding WhenText}" Style="{StaticResource Subtitle}" />
+                            <Label Text="{Binding CountsText}" Style="{StaticResource Subtitle}" />
+                            <Label Text="{Binding ErrorText}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

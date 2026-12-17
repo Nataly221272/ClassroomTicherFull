@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.Schedule.ViewModels"
+             x:Class="SmartUniversity.Mobile.Modules.Schedule.Views.LessonFormView"
+             x:DataType="vm:LessonFormViewModel">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10" MaximumWidthRequest="560" HorizontalOptions="Center">
+            <Label Text="Дата" Style="{StaticResource Subtitle}" />
+            <DatePicker Date="{Binding LessonDate}" />
+
+            <Label Text="Пара" Style="{StaticResource Subtitle}" />
+            <Picker Title="Пара"
+                    ItemsSource="{Binding Bells}"
+                    ItemDisplayBinding="{Binding Title}"
+                    SelectedItem="{Binding SelectedBell}" />
+            <Label Text="Если выбрана пара, время берётся из расписания звонков." Style="{StaticResource Subtitle}" />
+
+            <Label Text="Начало" Style="{StaticResource Subtitle}" />
+            <TimePicker Time="{Binding StartTime}" />
+            <Label Text="Конец" Style="{StaticResource Subtitle}" />
+            <TimePicker Time="{Binding EndTime}" />
+
+            <Label Text="Дисциплина" Style="{StaticResource Subtitle}" />
+            <Entry Text="{Binding Subject}" Placeholder="Название дисциплины" Style="{StaticResource FormEntry}" />
+
+            <Label Text="Вид занятия" Style="{StaticResource Subtitle}" />
+            <Picker Title="Вид занятия"
+                    ItemsSource="{Binding LessonTypes}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedType}" />
+
+            <Label Text="Группы" Style="{StaticResource Subtitle}" />
+            <Entry Text="{Binding Groups}" Placeholder="Группы через запятую" Style="{StaticResource FormEntry}" />
+
+            <Label Text="Аудитория" Style="{StaticResource Subtitle}" />
+            <Entry Text="{Binding Room}" Placeholder="Номер аудитории" Style="{StaticResource FormEntry}" />
+
+            <Label Text="Корпус" Style="{StaticResource Subtitle}" />
+            <Entry Text="{Binding Building}" Placeholder="Корпус" Style="{StaticResource FormEntry}" />
+
+            <Label Text="Тема" Style="{StaticResource Subtitle}" />
+            <Entry Text="{Binding Topic}" Placeholder="Тема занятия" Style="{StaticResource FormEntry}" />
+
+            <Label Text="Заметки" Style="{StaticResource Subtitle}" />
+            <Editor Text="{Binding Notes}" Placeholder="Заметки" HeightRequest="100" />
+
+            <HorizontalStackLayout Spacing="8" IsVisible="{Binding HasSeries}">
+                <CheckBox IsChecked="{Binding ApplyToSeries}" VerticalOptions="Center" />
+                <Label Text="Изменить всю серию" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Label Text="Дата каждого занятия серии сохранится. Изменятся время и остальные поля."
+                   Style="{StaticResource Subtitle}"
+                   IsVisible="{Binding ShowSeriesHint}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <Button Text="Сохранить" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" />
+            <Button Text="Сохранить несмотря на пересечение"
+                    Style="{StaticResource DangerButton}"
+                    IsVisible="{Binding ShowConflictConfirm}"
+                    Command="{Binding SaveDespiteConflictCommand}" />
+            <Button Text="Удалить"
+                    Style="{StaticResource DangerButton}"
+                    IsVisible="{Binding IsEdit}"
+                    Command="{Binding DeleteCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

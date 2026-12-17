@@ -1,0 +1,31 @@
+{
+  "idempotencyKey": "invalid-item",
+  "source": "invalid-item.json",
+  "sourceType": "Json",
+  "confirmConflicts": false,
+  "overwriteManualEdits": false,
+  "lessons": [
+    {
+      "subjectName": "Математика",
+      "lessonTypeCode": "Lecture",
+      "room": "301",
+      "building": "Корпус А",
+      "groupNames": ["ИС-21"],
+      "lessonDate": "2026-12-10",
+      "startsAt": "2026-12-10T08:00:00+00:00",
+      "endsAt": "2026-12-10T09:30:00+00:00",
+      "utcOffsetMinutes": 0,
+      "topic": "Пределы",
+      "externalId": "univ-2026-math-1"
+    },
+    {
+      "subjectName": "Физика",
+      "lessonTypeCode": "Lecture",
+      "groupNames": ["ИС-21"],
+      "lessonDate": "2026-12-10",
+      "utcOffsetMinutes": 0,
+      "topic": "Без аудитории и времени",
+      "externalId": "univ-2026-phys-bad"
+    }
+  ]
+}

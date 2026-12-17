@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:SmartUniversity.Mobile.Modules.Schedule.Models"
+             x:Class="SmartUniversity.Mobile.Modules.Schedule.Views.LessonCardView"
+             x:DataType="models:LessonCardItem">
+    <Border Style="{StaticResource ModuleCard}" Padding="12" Opacity="{Binding CardOpacity}">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding SelectCommand}" CommandParameter="{Binding IdText}" />
+        </Border.GestureRecognizers>
+        <Grid ColumnDefinitions="6,*" ColumnSpacing="12">
+            <BoxView Grid.Column="0" Color="{Binding Accent}" WidthRequest="6" CornerRadius="3" />
+            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Text="{Binding PairText}" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="{Binding TimeText}" Style="{StaticResource Subtitle}" />
+                </Grid>
+                <Label Text="{Binding SubjectText}"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextDecorations="{Binding SubjectDecorations}" />
+                <Label Text="{Binding TypeText}" TextColor="{Binding Accent}" FontAttributes="Bold" />
+                <Label Text="{Binding GroupsText}" Style="{StaticResource Subtitle}" />
+                <Label Text="{Binding RoomText}" Style="{StaticResource Subtitle}" />
+                <Label Text="{Binding BuildingText}" Style="{StaticResource Subtitle}" />
+                <Label Text="{Binding StatusText}" FontAttributes="Bold" />
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

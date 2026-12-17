@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.Identity.ViewModels"
+             x:Class="SmartUniversity.Mobile.Modules.Identity.Views.WelcomePage"
+             x:DataType="vm:WelcomeViewModel"
+             Title="Smart University"
+             Shell.NavBarIsVisible="False">
+    <Grid Padding="24" RowDefinitions="*,Auto,Auto,Auto,Auto,*">
+        <Border Grid.Row="1"
+                WidthRequest="96" HeightRequest="96"
+                StrokeThickness="0"
+                BackgroundColor="{StaticResource BrandPrimary}"
+                HorizontalOptions="Center"
+                StrokeShape="RoundRectangle 24">
+            <Label Text="SU"
+                   TextColor="White"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+        </Border>
+        <Label Grid.Row="2"
+               Text="Smart University"
+               Style="{StaticResource BrandTitle}"
+               HorizontalOptions="Center"
+               Margin="0,24,0,8" />
+        <Label Grid.Row="3"
+               Text="Личный кабинет преподавателя"
+               Style="{StaticResource Subtitle}"
+               HorizontalOptions="Center"
+               Margin="0,0,0,32" />
+        <VerticalStackLayout Grid.Row="4" Spacing="12">
+            <Button Text="Вход" Style="{StaticResource PrimaryButton}" Command="{Binding GoLoginCommand}" />
+            <Button Text="Регистрация" Style="{StaticResource SecondaryButton}" Command="{Binding GoRegisterCommand}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

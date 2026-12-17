@@ -1,0 +1,33 @@
+{
+  "idempotencyKey": "overlap-1",
+  "source": "overlap.json",
+  "sourceType": "Json",
+  "confirmConflicts": false,
+  "overwriteManualEdits": false,
+  "lessons": [
+    {
+      "subjectName": "Химия",
+      "lessonTypeCode": "Lecture",
+      "room": "401",
+      "groupNames": ["ИС-21"],
+      "lessonDate": "2026-12-14",
+      "startsAt": "2026-12-14T08:00:00+00:00",
+      "endsAt": "2026-12-14T09:30:00+00:00",
+      "utcOffsetMinutes": 0,
+      "topic": "Первая",
+      "externalId": "chem-1"
+    },
+    {
+      "subjectName": "Химия",
+      "lessonTypeCode": "Practice",
+      "room": "402",
+      "groupNames": ["ИС-21"],
+      "lessonDate": "2026-12-14",
+      "startsAt": "2026-12-14T09:00:00+00:00",
+      "endsAt": "2026-12-14T10:30:00+00:00",
+      "utcOffsetMinutes": 0,
+      "topic": "Вторая",
+      "externalId": "chem-2"
+    }
+  ]
+}

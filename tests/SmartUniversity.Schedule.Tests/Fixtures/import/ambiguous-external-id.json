@@ -1,0 +1,35 @@
+{
+  "idempotencyKey": "ambiguous-external-id",
+  "source": "ambiguous-external-id.json",
+  "sourceType": "Json",
+  "confirmConflicts": false,
+  "overwriteManualEdits": false,
+  "lessons": [
+    {
+      "subjectName": "Физика",
+      "lessonTypeCode": "Lecture",
+      "room": "12",
+      "building": "Корпус Б",
+      "groupNames": ["ИС-22"],
+      "lessonDate": "2026-12-08",
+      "startsAt": "2026-12-08T08:00:00+00:00",
+      "endsAt": "2026-12-08T09:30:00+00:00",
+      "utcOffsetMinutes": 0,
+      "topic": "Первая строка",
+      "externalId": "sheet-row-dup"
+    },
+    {
+      "subjectName": "Физика",
+      "lessonTypeCode": "Practice",
+      "room": "13",
+      "building": "Корпус Б",
+      "groupNames": ["ИС-22"],
+      "lessonDate": "2026-12-08",
+      "startsAt": "2026-12-08T10:00:00+00:00",
+      "endsAt": "2026-12-08T11:30:00+00:00",
+      "utcOffsetMinutes": 0,
+      "topic": "Вторая строка",
+      "externalId": "sheet-row-dup"
+    }
+  ]
+}

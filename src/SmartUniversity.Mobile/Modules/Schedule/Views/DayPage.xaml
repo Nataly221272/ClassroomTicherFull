@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.Schedule.ViewModels"
+             xmlns:models="clr-namespace:SmartUniversity.Mobile.Modules.Schedule.Models"
+             xmlns:views="clr-namespace:SmartUniversity.Mobile.Modules.Schedule.Views"
+             x:Class="SmartUniversity.Mobile.Modules.Schedule.Views.DayPage"
+             x:DataType="vm:DayViewModel"
+             Title="День">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Добавить" Command="{Binding OpenCreateCommand}" />
+    </ContentPage.ToolbarItems>
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+        <VerticalStackLayout Grid.Row="0" Spacing="12">
+            <Label Text="{Binding DayTitle}" Style="{StaticResource PageTitle}" FontSize="22" />
+            <Label Text="{Binding SyncText}" Style="{StaticResource Subtitle}" />
+            <Label Text="{Binding OfflineMessage}" IsVisible="{Binding IsOffline}" TextColor="{StaticResource BrandAccent}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Text="День" Style="{StaticResource PrimaryButton}" />
+                <Button Grid.Column="1" Text="Неделя" Style="{StaticResource SecondaryButton}" Command="{Binding OpenWeekCommand}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
+                <Button Text="Предыдущий" Style="{StaticResource LinkButton}" Command="{Binding PreviousCommand}" />
+                <Button Grid.Column="1" Text="Сегодня" Style="{StaticResource SecondaryButton}" Command="{Binding TodayCommand}" />
+                <Button Grid.Column="2" Text="Следующий" Style="{StaticResource LinkButton}" Command="{Binding NextCommand}" />
+            </Grid>
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+        <Grid Grid.Row="1">
+            <Label Text="В этот день занятий нет"
+                   Style="{StaticResource Subtitle}"
+                   IsVisible="{Binding ShowEmpty}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            <CollectionView ItemsSource="{Binding Lessons}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:LessonCardItem">
+                        <views:LessonCardView Margin="0,0,0,8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.Identity.ViewModels"
+             x:Class="SmartUniversity.Mobile.Modules.Identity.Views.RegisterPage"
+             x:DataType="vm:RegisterViewModel"
+             Title="Регистрация">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12" MaximumWidthRequest="480" HorizontalOptions="Center">
+            <Label Text="Регистрация преподавателя" Style="{StaticResource PageTitle}" />
+            <Entry Placeholder="Логин" Text="{Binding UserName}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Электронная почта" Text="{Binding Email}" Keyboard="Email" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Пароль" Text="{Binding Password}" IsPassword="True" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Подтверждение пароля" Text="{Binding ConfirmPassword}" IsPassword="True" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Фамилия" Text="{Binding LastName}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Имя" Text="{Binding FirstName}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Отчество" Text="{Binding MiddleName}" Style="{StaticResource FormEntry}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <Button Text="Зарегистрироваться" Style="{StaticResource PrimaryButton}" Command="{Binding RegisterCommand}" />
+            <Button Text="Уже есть аккаунт" Style="{StaticResource LinkButton}" Command="{Binding GoLoginCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

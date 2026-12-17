@@ -1,0 +1,61 @@
+{
+  "idempotencyKey": "sample-two-weeks-2026-12-07",
+  "source": "samples/schedule-import.json",
+  "sourceType": "Json",
+  "confirmConflicts": false,
+  "overwriteManualEdits": false,
+  "lessons": [
+    {
+      "subjectName": "Информатика",
+      "lessonTypeCode": "Lecture",
+      "room": "101",
+      "building": "Корпус А",
+      "groupNames": ["ИС-21", "ИС-22"],
+      "lessonDate": "2026-12-07",
+      "startsAt": "2026-12-07T09:00:00+02:00",
+      "endsAt": "2026-12-07T10:30:00+02:00",
+      "utcOffsetMinutes": 120,
+      "topic": "Введение",
+      "externalId": "sample-inf-2026-12-07"
+    },
+    {
+      "subjectName": "Базы данных",
+      "lessonTypeCode": "Practice",
+      "room": "204",
+      "building": "Корпус А",
+      "groupNames": ["ИС-21"],
+      "lessonDate": "2026-12-09",
+      "startsAt": "2026-12-09T11:00:00+02:00",
+      "endsAt": "2026-12-09T12:30:00+02:00",
+      "utcOffsetMinutes": 120,
+      "topic": "Нормализация",
+      "externalId": "sample-db-2026-12-09"
+    },
+    {
+      "subjectName": "Информатика",
+      "lessonTypeCode": "Lecture",
+      "room": "101",
+      "building": "Корпус А",
+      "groupNames": ["ИС-21", "ИС-22"],
+      "lessonDate": "2026-12-14",
+      "startsAt": "2026-12-14T09:00:00+02:00",
+      "endsAt": "2026-12-14T10:30:00+02:00",
+      "utcOffsetMinutes": 120,
+      "topic": "Деревья",
+      "externalId": "sample-inf-2026-12-14"
+    },
+    {
+      "subjectName": "Базы данных",
+      "lessonTypeCode": "Practice",
+      "room": "204",
+      "building": "Корпус А",
+      "groupNames": ["ИС-21"],
+      "lessonDate": "2026-12-16",
+      "startsAt": "2026-12-16T11:00:00+02:00",
+      "endsAt": "2026-12-16T12:30:00+02:00",
+      "utcOffsetMinutes": 120,
+      "topic": "Индексы",
+      "externalId": "sample-db-2026-12-16"
+    }
+  ]
+}

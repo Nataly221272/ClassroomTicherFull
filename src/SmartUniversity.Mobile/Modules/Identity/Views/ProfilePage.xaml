@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.Identity.ViewModels"
+             x:Class="SmartUniversity.Mobile.Modules.Identity.Views.ProfilePage"
+             x:DataType="vm:ProfileViewModel"
+             Title="Профиль">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="10" MaximumWidthRequest="520" HorizontalOptions="Center"
+                             Loaded="OnLoaded">
+            <Label Text="Профиль преподавателя" Style="{StaticResource PageTitle}" />
+            <Label Text="{Binding ShortName}" Style="{StaticResource Subtitle}" />
+            <Entry Placeholder="Фамилия" Text="{Binding LastName}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Имя" Text="{Binding FirstName}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Отчество" Text="{Binding MiddleName}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Электронная почта" Text="{Binding Email}" Keyboard="Email" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Телефон" Text="{Binding PhoneNumber}" Keyboard="Telephone" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Университет" Text="{Binding University}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Факультет" Text="{Binding Faculty}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Кафедра" Text="{Binding Department}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Должность" Text="{Binding Position}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Учёная степень" Text="{Binding AcademicDegree}" Style="{StaticResource FormEntry}" />
+            <Entry Placeholder="Учёное звание" Text="{Binding AcademicTitle}" Style="{StaticResource FormEntry}" />
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <Label Text="{Binding StatusMessage}" TextColor="{StaticResource Success}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Button Text="Сохранить" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

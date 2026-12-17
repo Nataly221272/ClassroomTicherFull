@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.DocumentImport.ViewModels"
+             x:Class="SmartUniversity.Mobile.Modules.DocumentImport.Views.ImportEditPage"
+             x:DataType="vm:ImportEditViewModel"
+             Title="Исправление">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label Text="Исходный фрагмент" Style="{StaticResource PageTitle}" />
+            <Label Text="{Binding OriginalText}" />
+            <Label Text="{Binding SourceLabel}" Style="{StaticResource Subtitle}" />
+            <Entry Text="{Binding LessonDate}" Placeholder="Дата гггг-мм-дд" />
+            <Entry Text="{Binding PairNumber}" Placeholder="Номер пары" Keyboard="Numeric" />
+            <Entry Text="{Binding StartTime}" Placeholder="Начало чч:мм" />
+            <Entry Text="{Binding EndTime}" Placeholder="Конец чч:мм" />
+            <Entry Text="{Binding Subject}" Placeholder="Дисциплина" />
+            <Entry Text="{Binding LessonType}" Placeholder="Вид занятия" />
+            <Entry Text="{Binding Groups}" Placeholder="Группы через запятую" />
+            <Entry Text="{Binding Classroom}" Placeholder="Аудитория" />
+            <Entry Text="{Binding Building}" Placeholder="Корпус" />
+            <Editor Text="{Binding Comment}" Placeholder="Примечание" AutoSize="TextChanges" />
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Button Text="Сохранить" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

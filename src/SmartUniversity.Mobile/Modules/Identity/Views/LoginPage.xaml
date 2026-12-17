@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.Identity.ViewModels"
+             x:Class="SmartUniversity.Mobile.Modules.Identity.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="Вход">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14" MaximumWidthRequest="480" HorizontalOptions="Center">
+            <Label Text="Авторизация" Style="{StaticResource PageTitle}" />
+            <Entry Placeholder="Логин или электронная почта" Text="{Binding Login}" Style="{StaticResource FormEntry}" />
+            <Grid ColumnDefinitions="*,Auto">
+                <Entry Grid.Column="0"
+                       Placeholder="Пароль"
+                       Text="{Binding Password}"
+                       IsPassword="{Binding IsPasswordHidden}"
+                       Style="{StaticResource FormEntry}" />
+                <Button Grid.Column="1"
+                        Text="{Binding PasswordToggleText}"
+                        Command="{Binding TogglePasswordCommand}"
+                        Style="{StaticResource LinkButton}" />
+            </Grid>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <Button Text="Войти" Style="{StaticResource PrimaryButton}" Command="{Binding SignInCommand}" />
+            <Button Text="Создать учётную запись" Style="{StaticResource LinkButton}" Command="{Binding GoRegisterCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.DocumentImport.ViewModels"
+             x:Class="SmartUniversity.Mobile.Modules.DocumentImport.Views.ImportProcessingPage"
+             x:DataType="vm:ImportProcessingViewModel"
+             Title="Обработка">
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Текущий этап" Style="{StaticResource PageTitle}" />
+        <Label Text="{Binding Stage}" FontSize="20" />
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+        <CollectionView ItemsSource="{Binding Stages}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Label Text="{Binding .}" Margin="0,4" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

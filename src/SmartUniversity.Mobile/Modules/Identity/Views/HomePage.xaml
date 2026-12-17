@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.Identity.ViewModels"
+             x:Class="SmartUniversity.Mobile.Modules.Identity.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
+             Title="Главная">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Настройки" Command="{Binding OpenSettingsCommand}" />
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16"
+                             Loaded="OnLoaded">
+            <Border Style="{StaticResource ModuleCard}">
+                <Grid ColumnDefinitions="72,*" ColumnSpacing="16">
+                    <Border Grid.Column="0" WidthRequest="72" HeightRequest="72" StrokeThickness="0"
+                            BackgroundColor="{StaticResource BrandPrimarySoft}" StrokeShape="RoundRectangle 36">
+                        <Image Source="{Binding PhotoUrl}" Aspect="AspectFill" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                        <Label Text="{Binding DisplayName}" Style="{StaticResource PageTitle}" FontSize="22" />
+                        <Label Text="{Binding Department}" Style="{StaticResource Subtitle}" />
+                        <Label Text="{Binding Position}" Style="{StaticResource Subtitle}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Border Style="{StaticResource ModuleCard}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Научная деятельность" FontAttributes="Bold" FontSize="18" />
+                    <Label Text="{Binding ScienceTotalText}" />
+                    <Label Text="{Binding ScienceYearText}" />
+                    <Label Text="{Binding ScienceHirschText}" />
+                    <Label Text="{Binding ScienceUpdatedText}" />
+                    <Label Text="{Binding ScienceNotice}" Style="{StaticResource Subtitle}" />
+                    <Button Text="Открыть" Style="{StaticResource SecondaryButton}" Command="{Binding OpenScienceCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Button Grid.Row="0" Grid.Column="0" Text="Моё расписание" Style="{StaticResource ModuleButton}" Command="{Binding OpenScheduleCommand}" />
+                <Button Grid.Row="0" Grid.Column="1" Text="Импорт расписания" Style="{StaticResource ModuleButton}" Command="{Binding OpenImportCommand}" />
+                <Button Grid.Row="1" Grid.Column="0" Text="Научная деятельность" Style="{StaticResource ModuleButton}" Command="{Binding OpenScienceCommand}" />
+                <Button Grid.Row="1" Grid.Column="1" Text="Интеграция с eLIBRARY" Style="{StaticResource ModuleButton}" Command="{Binding OpenElibraryCommand}" />
+                <Button Grid.Row="2" Grid.Column="0" Text="Профиль" Style="{StaticResource ModuleButton}" Command="{Binding OpenProfileCommand}" />
+                <Button Grid.Row="2" Grid.Column="1" Text="Настройки" Style="{StaticResource ModuleButton}" Command="{Binding OpenSettingsCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

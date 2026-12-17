@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.DocumentImport.ViewModels"
+             xmlns:models="clr-namespace:SmartUniversity.Mobile.Modules.DocumentImport.Models"
+             x:Class="SmartUniversity.Mobile.Modules.DocumentImport.Views.ImportHistoryPage"
+             x:DataType="vm:ImportHistoryViewModel"
+             Title="История импорта">
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <VerticalStackLayout>
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Jobs}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ImportJobItem">
+                    <VerticalStackLayout Padding="0,8" Spacing="4">
+                        <Label Text="{Binding Title}" FontAttributes="Bold" />
+                        <Label Text="{Binding Summary}" Style="{StaticResource Subtitle}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Text="Открыть" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ImportHistoryViewModel}}, Path=OpenCommand}"
+                                    CommandParameter="{Binding .}" />
+                            <Button Grid.Column="1" Text="Повторить" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ImportHistoryViewModel}}, Path=RetryCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

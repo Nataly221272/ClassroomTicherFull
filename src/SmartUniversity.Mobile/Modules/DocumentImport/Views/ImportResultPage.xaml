@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUniversity.Mobile.Modules.DocumentImport.ViewModels"
+             xmlns:models="clr-namespace:SmartUniversity.Mobile.Modules.DocumentImport.Models"
+             x:Class="SmartUniversity.Mobile.Modules.DocumentImport.Views.ImportResultPage"
+             x:DataType="vm:ImportResultViewModel"
+             Title="Результат">
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="8">
+        <VerticalStackLayout Spacing="8">
+            <Label Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+            <Label Text="{Binding Counts}" Style="{StaticResource Subtitle}" />
+            <Picker ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" />
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Button Text="Подтверждение" Style="{StaticResource PrimaryButton}" Command="{Binding OpenConfirmCommand}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding VisibleLessons}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ImportedLessonItem">
+                    <Border Padding="12" Margin="0,0,0,8" StrokeThickness="1">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ImportResultViewModel}}, Path=OpenLessonCommand}" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding When}" FontAttributes="Bold" />
+                            <Label Text="{Binding Subject}" />
+                            <Label Text="{Binding LessonType}" Style="{StaticResource Subtitle}" />
+                            <Label Text="{Binding GroupsText}" />
+                            <Label Text="{Binding Place}" />
+                            <Label Text="{Binding StatusTitle}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
